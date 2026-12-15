@@ -8,6 +8,29 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## 🔐 Especialização em Segurança da Informação (AppSec)
+
+O **DIO Agent** foi especializado em **Fundamentos de Segurança da Informação** e **AppSec** (segurança de aplicações), passando a atuar com a skill **Análise de vulnerabilidades (GuardAI)**.
+
+- **Por que essa especialização:** analisar segurança vai além de apenas "achar o bug" — exige método, vocabulário de mercado (**MITRE ATT&CK** e **CWE**), avaliação estruturada de risco e postura ética. O objetivo é formar profissionais capazes de pensar como analistas de segurança (visão defensiva e ofensiva) para encontrar e corrigir falhas em código, configurações e laboratórios, sem entregar *exploits* prontos.
+- **Melhoria escolhida:** entre as ideias sugeridas para a skill, foi escolhida a **padronização da saída da análise**, garantindo que todo relatório traga **Impacto**, **Probabilidade** e **Severidade** (além de vulnerabilidade, CWE, local, MITRE ATT&CK, correção recomendada e validação), para que diferentes casos possam ser comparados lado a lado.
+
+### 📂 Arquivos criados e alterados
+
+- **Criado — [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md):** base de conhecimento com os fundamentos de Segurança da Informação (Vulnerabilidade, Ameaça, Risco, Confidencialidade, Integridade, Disponibilidade e boas práticas).
+- **Criado — [`skills/vulnerability-analysis/SKILL.MD`](skills/vulnerability-analysis/SKILL.MD):** definição da skill **GuardAI** com regras de segurança para ambiente controlado, processo em 7 etapas e formato padrão do relatório.
+- **Criado — [`skills/vulnerability-analysis/README.MD`](skills/vulnerability-analysis/README.MD):** documentação explicando o funcionamento da skill, seu objetivo e a melhoria escolhida.
+- **Alterado — [`agent/persona.md`](agent/persona.md):** adição da especialização em segurança para o agente assumir postura de profissional de AppSec, fazer perguntas de contexto antes de agir, avaliar riscos de forma estruturada e orientar boas práticas defensivas e ofensivas.
+- **Alterado — [`AGENTS.md`](AGENTS.md):** registro da skill `Análise de vulnerabilidades` na tabela de roteamento de skills do agente.
+
+### ▶️ Como rodar o agente no harness
+
+1. Instale um harness compatível (como **Google Antigravity**, **Claude Code**, **Codex**, **OpenCode** ou **Hermes** — veja a lista no [Passo 1](#-comece-em-3-passos)).
+2. Baixe este repositório e abra no harness a pasta que contém o arquivo [`AGENTS.md`](AGENTS.md).
+3. O harness lê o `AGENTS.md` automaticamente e carrega o agente com as novas instruções de segurança. Depois disso, basta conversar naturalmente ou enviar um código, configuração ou cenário de laboratório pedindo uma análise de segurança.
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -51,6 +74,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 
 | Skill | Para que serve | Experimente pedir |
 |-------|----------------|-------------------|
+| [Análise de vulnerabilidades (GuardAI)](skills/vulnerability-analysis/SKILL.MD) | Analisa falhas em código, configurações ou laboratório com postura AppSec, relatório de risco e correção segura | "Analise esse código de login para ver se há vulnerabilidades." |
 | [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
 | [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
 | [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
@@ -115,13 +139,15 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 
 ```
 dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+├── README.md                        Este guia
+├── AGENTS.md                        Definição do agente (lida pelo harness)
+├── CLAUDE.md                        Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   ├── persona.md                   A personalidade, tom e especialização em segurança do agente
+│   └── knowledge/                   O que o agente sabe sobre a DIO e Segurança da Informação
+│       └── security-basics.md       Fundamentos de Segurança da Informação (conceitos, pilares e boas práticas)
+├── skills/                          Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/      Skill GuardAI de análise de vulnerabilidades (SKILL.MD e README.MD)
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
