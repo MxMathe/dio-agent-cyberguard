@@ -1,6 +1,6 @@
 # 🤖 DIO Agent
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me) agora com especialização em Segurança da Informação (AppSec).
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
 
@@ -10,10 +10,9 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ## 🔐 Especialização em Segurança da Informação (AppSec)
 
-O **DIO Agent** foi especializado em **Fundamentos de Segurança da Informação** e **AppSec** (segurança de aplicações), passando a atuar com a skill **Análise de vulnerabilidades (GuardAI)**.
+O **DIO Agent** foi especializado em **Fundamentos de Segurança da Informação** e **AppSec** (segurança de aplicações), passando a atuar com a skill **Análise de vulnerabilidades (GuardAI)** se transformando no DIO Agent CyberGuard.
 
-- **Por que essa especialização:** analisar segurança vai além de apenas "achar o bug" — exige método, vocabulário de mercado (**MITRE ATT&CK** e **CWE**), avaliação estruturada de risco e postura ética. O objetivo é formar profissionais capazes de pensar como analistas de segurança (visão defensiva e ofensiva) para encontrar e corrigir falhas em código, configurações e laboratórios, sem entregar *exploits* prontos.
-- **Melhoria escolhida:** entre as ideias sugeridas para a skill, foi escolhida a **padronização da saída da análise**, garantindo que todo relatório traga **Impacto**, **Probabilidade** e **Severidade** (além de vulnerabilidade, CWE, local, MITRE ATT&CK, correção recomendada e validação), para que diferentes casos possam ser comparados lado a lado.
+- **Por que essa especialização:** analisar segurança vai além de apenas "achar o bug" — exige método, vocabulário de mercado (**MITRE ATT&CK** e **CWE**), avaliação estruturada de risco e postura ética. O objetivo é trazer a capacidade de pensar como analistas de segurança (visão defensiva e ofensiva) para encontrar e corrigir falhas em código, configurações e laboratórios, sem entregar *exploits* prontos, ajudando a criar novos profissionais.
 
 ### 📂 Arquivos criados e alterados
 
@@ -22,12 +21,6 @@ O **DIO Agent** foi especializado em **Fundamentos de Segurança da Informação
 - **Criado — [`skills/vulnerability-analysis/README.MD`](skills/vulnerability-analysis/README.MD):** documentação explicando o funcionamento da skill, seu objetivo e a melhoria escolhida.
 - **Alterado — [`agent/persona.md`](agent/persona.md):** adição da especialização em segurança para o agente assumir postura de profissional de AppSec, fazer perguntas de contexto antes de agir, avaliar riscos de forma estruturada e orientar boas práticas defensivas e ofensivas.
 - **Alterado — [`AGENTS.md`](AGENTS.md):** registro da skill `Análise de vulnerabilidades` na tabela de roteamento de skills do agente.
-
-### ▶️ Como rodar o agente no harness
-
-1. Instale um harness compatível (como **Google Antigravity**, **Claude Code**, **Codex**, **OpenCode** ou **Hermes** — veja a lista no [Passo 1](#-comece-em-3-passos)).
-2. Baixe este repositório e abra no harness a pasta que contém o arquivo [`AGENTS.md`](AGENTS.md).
-3. O harness lê o `AGENTS.md` automaticamente e carrega o agente com as novas instruções de segurança. Depois disso, basta conversar naturalmente ou enviar um código, configuração ou cenário de laboratório pedindo uma análise de segurança.
 
 ---
 
@@ -41,11 +34,11 @@ Esses e outros termos estão no [Glossário](docs/glossary.md).
 
 ---
 
-## 🚀 Comece em 3 passos
+## 🚀 Rodando o DIO Agent CyberGuard
 
 ### 1️⃣ Instale um harness
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+Qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
 
 | Harness | Documentação oficial |
 |---------|----------------------|
@@ -55,18 +48,18 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 | OpenCode | https://opencode.ai/docs |
 | Hermes | https://hermes-agent.nousresearch.com/docs |
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+### 2️⃣ Baixe o DIO Agent CyberGuard e abra no harness
 
 Baixe este repositório do jeito mais simples para você:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
+- **Com Git:** no terminal, rode `git clone https://github.com/MxMathe/dio-agent-cyberguard`
 - **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê o `AGENTS.md` automaticamente e carrega o agente com as novas instruções de segurança. basta conversar naturalmente ou enviar um código, configuração ou cenário de laboratório pedindo uma análise de segurança.
 
 ### 3️⃣ Converse
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+Basta conversar naturalmente ou enviar um código, configuração ou cenário de laboratório pedindo uma análise de segurança ou qualquer duvida dentro das skills disponíveis. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
 
 ---
 
@@ -90,48 +83,16 @@ A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, 
 
 Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
 
-**🗺️ Plano de estudos**
+**🔍 Análise de vulnerabilidades (GuardAI)**
 
 ```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+Quero analisar uma possível vulnerabilidade em um projeto meu.
+- O que é o sistema: [ex: API de login em Python, formulário web, servidor de laboratório]
+- Onde roda: [laboratório, dev, produção]
+- Dados tratados e o que quero proteger: [ex: credenciais de usuários, dados pessoais, banco de dados]
+- Código, configuração ou cenário: [cole o trecho ou descreva o ambiente]
+Me ajude a identificar o risco, classificar a severidade e corrigir a falha de forma segura.
 ```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
-
----
-
-## 🔄 Mantenha o DIO Agent atualizado
-
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
 
 ---
 
@@ -155,14 +116,10 @@ dio-agent/
 
 ---
 
-## 🤝 Contribua
+## 💬 Consideração final
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+O **DIO Agent CyberGuard** nasce da evolução do DIO Agent original ao unir mentoria em tecnologia com **Fundamentos de Segurança da Informação** e **AppSec**. Com a skill **Análise de vulnerabilidades (GuardAI)**, o agente deixa de apenas responder dúvidas técnicas e passa a conduzir o estudante com método de mercado (**MITRE ATT&CK**, **CWE** e avaliação padronizada de **Impacto**, **Probabilidade** e **Severidade**), sempre priorizando o uso ético em laboratório e a construção de correções seguras.
 
----
+A proposta central continua a mesma: aprender na prática, desenvolver pensamento crítico — tanto defensivo quanto ofensivo — e formar profissionais mais autônomos e preparados para os desafios reais de desenvolvimento e segurança.
 
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+Mesmo com resultados positivos nos testes, as analises do DIO Agent CyberGuard não garantem total confiança e ausência de qualquer tipo de vulnerabilidade, o agente foi feito para estudo e apoiar o desenvolvedor. Sempre é importante frisar a importância de seguir boas praticas e  a utilização ética 
