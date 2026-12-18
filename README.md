@@ -114,6 +114,45 @@ dio-agent/
     └── youcom-mcp.md        Como conectar a busca do You.com
 ```
 
+## 💬 Testes
+*Entrada*
+```text
+Atue como um Especialista em AppSec. Leia o arquivo teste.py nesta pasta. Identifique se existe al
+guma vulnerabilidade crítica, explique como um atacante poderia explorá-la, cite a técnica correspon
+dente no MITRE ATT&CK e reescreva o código corrigindo a falha de uma forma segura
+```
+*Saida*
+```text
+Vulnerabilidade: possível armazenamento de senhas em texto puro (CWE-256; relacionado à CWE-522)  
+Local: agent/teste.py, função fazer_login original.  
+MITRE ATT&CK: T1552.001 — Credentials In Files, como correspondência aproximada se o banco ou seus backups puderem ser acessados. A ATT&CK descreve ações do atacante, não classifica diretamente a falha.  
+Impacto: Alto — se a coluna password guardar senhas em claro e alguém obtiver acesso ao banco, poderá lê-las e tentar reutilizá-las em outras contas.  
+Probabilidade: Média — depende de acesso ao arquivo do banco ou a um backup; o trecho não mostra como esses recursos são protegidos.  
+Severidade: Alta, condicional — não há evidência suficiente para chamar a falha de crítica.  
+SQL injection: não identificada; a consulta original usa parâmetros ?, que separam os dados do comando SQL.
+
+Reescrevi o arquivo. A nova versão usa salt aleatório e hashlib.scrypt para armazenar hashes, consulta parametrizada e comparação em tempo constante com hmac.compare_digest.
+
+Validei a criação do usuário, login correto, senha incorreta, entrada com formato semelhante a SQL e armazenamento sem senha em claro; os quatro testes retornaram os resultados esperados.      
+
+Importante: a nova versão espera as colunas password_salt e password_hash. Um banco existente com a coluna antiga password precisa de migração controlada antes de usar o código; CREATE TABLE IF NOT EXISTS não converte a tabela existente.
+```
+*Entrada*
+```text
+Atue novamente como um Especialista em AppSec. Leia o arquivo teste.py nesta pasta. Identifique se ainda existe alguma vulnerabilidade crítica.
+```
+*Saida*
+```text
+Não identifiquei vulnerabilidade crítica no arquivo agent/teste.py atual. Ele usa consultas parametrizadas, salt aleatório por usuário e scrypt para armazenar senhas; a comparação do hash também é feita com hmac.compare_digest.
+
+Há dois riscos residuais, dependentes de como a função é usada:
+
+- Não há limitação de tentativas no arquivo. Se fazer_login estiver exposto a chamadas remotas, tentativas repetidas podem viabilizar força bruta. Referências: CWE-307 e MITRE ATT&CK T1110 — Brute Force.
+- Para um usuário inexistente, a função retorna antes de calcular scrypt; essa diferença de tempo pode ajudar a descobrir quais nomes de usuário existem. Referência: CWE-208.
+
+Esses pontos não tornam o trecho, por si só, crítico. O arquivo também não permite avaliar a exposição do banco, backups, controles do sistema que chama a função ou migração dos dados antigos.
+```
+
 ---
 
 ## 💬 Consideração final
@@ -122,4 +161,4 @@ O **DIO Agent CyberGuard** nasce da evolução do DIO Agent original ao unir men
 
 A proposta central continua a mesma: aprender na prática, desenvolver pensamento crítico — tanto defensivo quanto ofensivo — e formar profissionais mais autônomos e preparados para os desafios reais de desenvolvimento e segurança.
 
-Mesmo com resultados positivos nos testes, as analises do DIO Agent CyberGuard não garantem total confiança e ausência de qualquer tipo de vulnerabilidade, o agente foi feito para estudo e apoiar o desenvolvedor. Sempre é importante frisar a importância de seguir boas praticas e  a utilização ética 
+Mesmo com resultados positivos nos testes, as analises do DIO Agent CyberGuard não garantem total confiança e ausência de qualquer tipo de vulnerabilidade, o agente foi feito para estudo e apoiar o desenvolvedor. Sempre é importante frisar a importância de seguir boas praticas e  a utilização ética.
